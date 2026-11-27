@@ -107,8 +107,14 @@ function header(current) {
 }
 
 function footer() {
-  const social = [["Facebook", cfg.facebook], ["Instagram", cfg.instagram], ["Google-reviews", cfg.googleReviews]]
-    .filter(([, u]) => u).map(([l, u]) => `<a href="${u}" rel="noopener">${l}</a>`).join(" · ");
+  // Social-iconen: worden links zodra de URL in site.config.json staat, tot die tijd alleen icoon.
+  const ICONS = {
+    Facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>',
+    Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>',
+  };
+  const social = [["Facebook", cfg.facebook], ["Instagram", cfg.instagram]].map(([l, u]) => u
+    ? `<a class="social-btn" href="${u}" rel="noopener" aria-label="${cfg.name} op ${l}">${ICONS[l]}</a>`
+    : `<span class="social-btn is-soon" role="img" aria-label="${l} (binnenkort)" title="${l}: binnenkort">${ICONS[l]}</span>`).join("");
   return `
 <footer class="site-footer">
   <div class="wrap footer-grid">
@@ -139,7 +145,7 @@ function footer() {
         <li>${cfg.street}<br>${cfg.postalCode} ${cfg.city}</li>
         <li>Werkgebied: ${cfg.region}</li>
       </ul>
-      ${social ? `<p>${social}</p>` : ""}
+      <div class="social-row">${social}</div>
     </div>
   </div>
   <div class="wrap footer-bottom">

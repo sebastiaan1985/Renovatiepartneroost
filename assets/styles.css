@@ -633,3 +633,11 @@ details.faq .answer { padding-bottom: 24px; }
 
 /* Footer zonder stenen balk */
 .site-footer { padding-top: clamp(56px, 7vw, 80px); border-top: 1px solid rgba(239,233,220,.08); }
+
+/* Social-iconen in de footer */
+.social-row { display: flex; gap: 10px; margin-top: 18px; }
+.social-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--sand);
+  background: rgba(239,233,220,.08); border: 1px solid rgba(239,233,220,.18); transition: background .2s, color .2s, transform .2s; }
+.social-btn svg { width: 22px; height: 22px; }
+a.social-btn:hover { background: var(--leaf); color: var(--ink); transform: translateY(-2px); }
+.social-btn.is-soon { opacity: .7; cursor: default; }
