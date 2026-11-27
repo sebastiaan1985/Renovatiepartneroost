@@ -12,6 +12,7 @@ if (toggle && mnav) {
 }
 
 // Stappen-animatie: icoontjes + bolletje dat over de lijn reist (voor de scroll-reveal ingevoegd)
+const STEP_PHOTOS = ["stap-1.jpg", "stap-2.jpg", "stap-3.jpg", "stap-4-uitvoering.jpg"];
 const STEP_ICONS = [
   '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.3" fill="currentColor"/><circle cx="12.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="16" cy="10.5" r="1.3" fill="currentColor"/></svg>',
   '<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
@@ -22,7 +23,7 @@ document.querySelectorAll("ol.steps").forEach((ol) => {
   ol.classList.add("steps-anim");
   [...ol.children].forEach((li, i) => {
     li.style.setProperty("--i", i);
-    li.insertAdjacentHTML("afterbegin", `<figure class="step-photo" aria-hidden="true"><img src="assets/img/stap-${Math.min(i + 1, 4)}.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></figure><span class="step-ico" aria-hidden="true">${STEP_ICONS[i] || STEP_ICONS[3]}</span><span class="step-dot" aria-hidden="true"></span>`);
+    li.insertAdjacentHTML("afterbegin", `<figure class="step-photo" aria-hidden="true"><img src="assets/img/${STEP_PHOTOS[Math.min(i, 3)]}" width="640" height="480" alt="" loading="lazy" decoding="async"></figure><span class="step-ico" aria-hidden="true">${STEP_ICONS[i] || STEP_ICONS[3]}</span><span class="step-dot" aria-hidden="true"></span>`);
   });
 });
 
