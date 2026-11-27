@@ -169,7 +169,7 @@ for (const plaats of cfg.localPages) {
 }
 const sitemap = [];
 for (const { file, meta, body } of pages) {
-  const title = meta.title ? `${meta.title} | ${cfg.name}` : `${cfg.name} – ${cfg.tagline}`;
+  const title = meta.title ? (meta.title.length + cfg.name.length + 3 <= 65 ? `${meta.title} | ${cfg.name}` : meta.title) : `${cfg.name} – ${cfg.tagline}`;
   const canonical = `${cfg.url}/${file === "index.html" ? "" : file}`;
   sitemap.push(canonical);
   const ld = [localBusiness];
