@@ -149,7 +149,7 @@ function footer() {
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span><a href="privacy.html">Privacyverklaring</a> · © ${new Date().getFullYear()} ${cfg.name}${cfg.kvk ? ` · KVK ${cfg.kvk}` : ""}${cfg.vestigingsnummer ? ` · Vestigingsnr. ${cfg.vestigingsnummer}` : ""}</span>
+    <span><a href="privacy.html">Privacyverklaring</a> · <a href="ai-verklaring.html">AI-verklaring</a> · © ${new Date().getFullYear()} ${cfg.name}${cfg.kvk ? ` · KVK ${cfg.kvk}` : ""}${cfg.vestigingsnummer ? ` · Vestigingsnr. ${cfg.vestigingsnummer}` : ""}</span>
     <span>Gevelrenovatie, isolatie en renovatie in ${cfg.areas.slice(0, 6).join(", ")} en omgeving</span>
   </div>
 </footer>
