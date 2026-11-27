@@ -111,7 +111,6 @@ function footer() {
     .filter(([, u]) => u).map(([l, u]) => `<a href="${u}" rel="noopener">${l}</a>`).join(" · ");
   return `
 <footer class="site-footer">
-  <div class="brick-band" aria-hidden="true"></div>
   <div class="wrap footer-grid">
     <div>
       <a class="footer-logo" href="index.html" aria-label="${cfg.name} – home"><img src="assets/logo-icon.png" width="64" height="64" alt="" loading="lazy"><span class="footer-brand">Renovatiepartner <span>Oost</span></span></a>
