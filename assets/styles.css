@@ -500,3 +500,10 @@ details.faq .answer { padding-bottom: 24px; }
 }
 @media (max-width: 560px) { .menu-toggle { margin-left: auto; } }
 .has-video-hero .site-header:not(.scrolled) { border-bottom-width: 0; }
+
+/* Stempel "Afspraak is afspraak" rechts in de videohero */
+.hero-stamp { z-index: 1; left: auto; right: max(32px, calc((100vw - var(--wrap)) / 2)); top: 34%; bottom: auto;
+  width: 168px; height: 168px; font-size: 1.5rem; }
+.stamp small { letter-spacing: .14em; font-size: .6rem; }
+@media (max-width: 1100px) { .hero-stamp { width: 136px; height: 136px; font-size: 1.2rem; top: 30%; } }
+@media (max-width: 820px) { .hero-stamp { display: none; } }
