@@ -1,6 +1,6 @@
 # Renovatiepartner Oost: website (beta)
 
-Een statische website met meerdere pagina's voor Renovatiepartner Oost (Stefan Piccoli). Er zijn geen dependencies nodig.
+Een statische website met meerdere pagina's voor Renovatiepartner Oost (Stefan Picauly). Er zijn geen dependencies nodig.
 
 - **Briefing / masterprompt:** [`docs/briefing.md`](docs/briefing.md)
 - **Contactgegevens, werkgebied, socials:** [`site.config.json`](site.config.json). Pas ze hier aan en ze worden overal bijgewerkt, ook in de gestructureerde data voor Google en AI.

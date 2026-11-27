@@ -1,14 +1,17 @@
 <!--
-description: Gevelrenovatie, isolatie, renovatie en klussen in Almelo en Twente. Eén vertrouwd aanspreekpunt dat zelf uitvoert of het regelt via vaste vakpartners. Bel of WhatsApp Stefan.
+description: Gevelrenovatie, isolatie, renovatie en klussen in Almelo en Twente. Eén vertrouwd aanspreekpunt dat zelf uitvoert of het regelt via vaste vakpartners. Bel of stuur een WhatsApp.
 -->
-<section class="hero bricks-bg grain">
+<section class="hero hero-video">
+  <video class="hero-bg" autoplay muted loop playsinline preload="none" poster="assets/video/hero-poster.jpg" aria-hidden="true"
+    data-src-small="assets/video/hero-720.mp4" data-src-webm="assets/video/hero.webm" data-src="assets/video/hero.mp4"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <p class="eyebrow reveal d1">Almelo · Twente · Overijssel</p>
       <h1 class="reveal d2">Vertrouwd dichtbij. <em>Gewoon goed geregeld.</em></h1>
       <p class="lead reveal d3">Van een losse reparatie tot een complete gevelrenovatie: je hebt één aanspreekpunt dat meedenkt, eerlijk zegt wat nodig is en het werk zelf uitvoert of regelt via vaste vakmensen.</p>
       <div class="btn-row reveal d4">
-        <a class="btn btn-wa" href="https://wa.me/{{whatsapp}}?text=Hoi%20Stefan%2C%20ik%20stuur%20je%20een%20foto%20van%20mijn%20klus.">Stuur een foto via WhatsApp</a>
+        <a class="btn btn-wa" href="https://wa.me/{{whatsapp}}?text=Hallo%2C%20ik%20stuur%20je%20een%20foto%20van%20mijn%20klus.">Stuur een foto via WhatsApp</a>
         <a class="btn btn-ghost" href="tel:{{phoneE164}}">Bel {{phoneDisplay}}</a>
       </div>
       <ul class="hero-points reveal d4">
@@ -17,11 +20,12 @@ description: Gevelrenovatie, isolatie, renovatie en klussen in Almelo en Twente.
         <li>Eerlijk advies, geen verkooppraat</li>
       </ul>
     </div>
-    <div class="hero-visual">
-      {{wall}}
+    <div class="hero-brand reveal d3">
+      <img src="assets/logo.jpg" width="900" height="651" alt="Logo Renovatiepartner Oost">
       <div class="stamp">Afspraak<br>is afspraak<small>Sinds dag één</small></div>
     </div>
   </div>
+  <button class="video-toggle" type="button" aria-label="Video pauzeren">❚❚</button>
 </section>
 
 <section class="choose" aria-label="Kies wat bij je past">
@@ -70,7 +74,7 @@ description: Gevelrenovatie, isolatie, renovatie en klussen in Almelo en Twente.
 
 <section class="plain" style="padding:0">
   <div class="feature">
-    <figure class="feature-visual photo placeholder" style="margin:0"><figcaption>Foto: gevelproject Stefan</figcaption></figure>
+    <figure class="feature-visual photo placeholder" style="margin:0"><figcaption>Foto: gevelproject</figcaption></figure>
     <div class="feature-body rv">
       <p class="eyebrow">Ons specialisme</p>
       <h2>Gevelrenovatie in Twente</h2>
@@ -92,12 +96,12 @@ description: Gevelrenovatie, isolatie, renovatie en klussen in Almelo en Twente.
     <div class="rv">
       <p class="eyebrow">Waarom Renovatiepartner Oost</p>
       <p class="quote-big">“Je bent ruw op de tong, <span>maar eerlijk.</span>”</p>
-      <p class="quote-src">De buurman van een klant, na uitleg over zijn isolatie</p>
+      <p class="quote-src">De buurman van een klant, na uitleg van eigenaar Stefan over de isolatie</p>
     </div>
     <div class="rv">
-      <p class="lead">Stefan is geen verkoper, maar een vakman die zegt waar het op staat. Hij legt uit wat wel werkt, wat niet werkt en wat je beter nog even kunt laten. Ook als hij daar zelf minder aan verdient.</p>
-      <p>Dat is precies waarom mensen hem terugbellen en aanbevelen. Daar vertellen we je graag het hele verhaal over.</p>
-      <a class="btn btn-ink" href="over-stefan.html">Maak kennis met Stefan</a>
+      <p class="lead">Wij zijn geen verkopers, maar vakmensen die zeggen waar het op staat. We leggen uit wat wel werkt, wat niet werkt en wat je beter nog even kunt laten. Ook als we daar zelf minder aan verdienen.</p>
+      <p>Dat is precies waarom klanten ons terugbellen en aanbevelen. Daar vertellen we je graag het hele verhaal over.</p>
+      <a class="btn btn-ink" href="over-ons.html">Maak kennis met ons</a>
     </div>
   </div>
 </section>
@@ -117,7 +121,7 @@ description: Gevelrenovatie, isolatie, renovatie en klussen in Almelo en Twente.
       <div class="value">
         <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M6 40c2-9 9-13 16-13s14 4 16 13" fill="none" stroke="currentColor" stroke-width="4"/></svg>
         <h3>Eén aanspreekpunt</h3>
-        <p>Of Stefan het zelf doet of een vaste vakpartner: je blijft altijd bij hem terechtkunnen. Ook na de klus.</p>
+        <p>Of wij het zelf doen of een vaste vakpartner: je kunt altijd bij ons terecht. Ook na de klus.</p>
       </div>
       <div class="value">
         <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 18h16M14 26h10" stroke="currentColor" stroke-width="4"/></svg>
@@ -187,7 +191,7 @@ description: Gevelrenovatie, isolatie, renovatie en klussen in Almelo en Twente.
     </div>
     <div class="contact-box rv">
       <a class="big" href="tel:{{phoneE164}}">{{phoneDisplay}}</a>
-      <a class="btn btn-wa" href="https://wa.me/{{whatsapp}}">WhatsApp Stefan</a>
+      <a class="btn btn-wa" href="https://wa.me/{{whatsapp}}">WhatsApp ons</a>
       <a class="btn btn-ink" href="contact.html">Contactformulier</a>
       <small>Het liefst via WhatsApp of telefoon. We reageren zo snel als we kunnen.</small>
     </div>

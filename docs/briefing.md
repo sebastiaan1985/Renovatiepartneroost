@@ -1,6 +1,6 @@
 # Projectbriefing – Renovatiepartner Oost
 
-Samengevat uit het intakegesprek met Stefan Piccoli. Dit document is de bron voor de website, de socials en latere uitbreidingen. Je kunt het ook als masterprompt aan een AI-tool geven.
+Samengevat uit het intakegesprek met Stefan Picauly. Dit document is de bron voor de website, de socials en latere uitbreidingen. Je kunt het ook als masterprompt aan een AI-tool geven.
 
 > **Werknaam:** Renovatiepartner Oost (nog niet definitief). Het domein renovatiepartneroost.nl moet nog gecontroleerd en vastgelegd worden.
 
@@ -8,7 +8,7 @@ Samengevat uit het intakegesprek met Stefan Piccoli. Dit document is de bron voo
 
 ## 1. Wie en wat
 
-- **Gezicht van het bedrijf:** Stefan Piccoli, bijna 40, al een aantal jaren ondernemer.
+- **Eigenaar:** Stefan Picauly, bijna 40, al een aantal jaren ondernemer. Hij is de eigenaar, maar niet het enige gezicht: de site communiceert vanuit het bedrijf en het team ("wij"), met Stefan als eigenaar.
 - **Ervaring:** meer dan 20 jaar in verschillende vakgebieden. Lijmwerk (gevelsteen lijmen), isolatie, houtwerk en timmerwerk, overkappingen, gevelrenovatie, voegen, impregneren en verduurzamingsadvies.
 - **Karakter:** leergierig en flexibel, en hij beweegt mee met de markt. *"Werk dat ik niet leuk vind, maak ik me eigen en dan maak ik het leuk."* Hij leert zich nieuwe dingen aan tot hij ze professioneel kan uitvoeren.
 - **Positionering:** tussen klusjesman en aannemer in. Je hebt één vertrouwd aanspreekpunt dat zelf uitvoert, adviseert en via zijn netwerk regelt wat hij zelf niet doet. Voor de klant maakt het niet uit wie het werk uitvoert, het wordt gewoon goed geregeld.

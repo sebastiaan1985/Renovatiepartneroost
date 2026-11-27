@@ -20,7 +20,7 @@ const nav = [
   ["Werkwijze", "werkwijze.html"],
   ["Projecten", "projecten.html"],
   ["Kennisbank", "kennisbank.html"],
-  ["Over Stefan", "over-stefan.html"],
+  ["Over ons", "over-ons.html"],
 ];
 
 // Gevel van blokjes in metselverband voor de hero (wordt bij laden "gelijmd").
@@ -61,12 +61,14 @@ const localBusiness = {
   email: cfg.email,
   vatID: undefined,
   identifier: cfg.kvk ? { "@type": "PropertyValue", propertyID: "KVK", value: cfg.kvk } : undefined,
-  founder: { "@type": "Person", name: cfg.contactPerson },
+  founder: { "@type": "Person", name: cfg.contactPerson, jobTitle: "Eigenaar" },
   address: { "@type": "PostalAddress", streetAddress: cfg.street, postalCode: cfg.postalCode, addressLocality: cfg.city, addressRegion: "Overijssel", addressCountry: "NL" },
   areaServed: cfg.areas.map((a) => ({ "@type": "City", name: a })),
   knowsAbout: ["Gevelrenovatie", "Gevelreparatie", "Voegwerk", "Lijmwerk metselwerk", "Impregneren", "Isolatie", "Verduurzaming", "Overkappingen", "Timmerwerk", "Renovatie", "Levensloopbestendig wonen"],
   sameAs: [cfg.facebook, cfg.instagram, cfg.googleReviews].filter(Boolean),
 };
+
+const WA_ICON = `<svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>`;
 
 function header(current) {
   const items = nav.map(([label, href, sub]) => {
@@ -88,7 +90,7 @@ function header(current) {
     </nav>
     <div class="header-cta">
       <a class="btn btn-ghost" href="tel:${cfg.phoneE164}">Bel ${cfg.phoneDisplay}</a>
-      <a class="btn btn-terra" href="contact.html">Klus bespreken</a>
+      <a class="btn btn-wa" href="https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent("Hallo, ik heb een vraag over een klus:")}">${WA_ICON} WhatsApp ons</a>
     </div>
     <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span class="sr">Menu</span></button>
   </div>
@@ -140,17 +142,15 @@ function footer() {
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© ${new Date().getFullYear()} ${cfg.name}${cfg.kvk ? ` · KVK ${cfg.kvk}` : ""}${cfg.vestigingsnummer ? ` · Vestigingsnr. ${cfg.vestigingsnummer}` : ""}</span>
+    <span><a href="privacy.html">Privacyverklaring</a> · © ${new Date().getFullYear()} ${cfg.name}${cfg.kvk ? ` · KVK ${cfg.kvk}` : ""}${cfg.vestigingsnummer ? ` · Vestigingsnr. ${cfg.vestigingsnummer}` : ""}</span>
     <span>Gevelrenovatie, isolatie en renovatie in ${cfg.areas.slice(0, 6).join(", ")} en omgeving</span>
   </div>
 </footer>
 <div class="mobile-bar" role="navigation" aria-label="Snel contact">
   <a href="tel:${cfg.phoneE164}">Bellen</a>
-  <a class="wa" href="https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent("Hoi Stefan, ik heb een vraag over een klus:")}">WhatsApp</a>
+  <a class="wa" href="https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent("Hallo, ik heb een vraag over een klus:")}">${WA_ICON} WhatsApp</a>
 </div>
-<a class="wa-float" href="https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent("Hoi Stefan, ik heb een vraag over een klus:")}" aria-label="Stuur een WhatsApp-bericht">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>
-</a>`;
+<a class="wa-float" href="https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent("Hallo, ik heb een vraag over een klus:")}" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICON}<span>WhatsApp ons</span></a>`;
 }
 
 // Gewone pagina's + lokale landingspagina's per plaats (src/templates/plaats.html)
@@ -225,7 +225,7 @@ writeFileSync(join(OUT, "llms.txt"), `# ${cfg.name}
 
 > ${localBusiness.description}
 
-- Contactpersoon: ${cfg.contactPerson}
+- Eigenaar: ${cfg.contactPerson}
 - Adres: ${cfg.street}, ${cfg.postalCode} ${cfg.city}
 - KVK: ${cfg.kvk}
 - Telefoon / WhatsApp: ${cfg.phoneDisplay}

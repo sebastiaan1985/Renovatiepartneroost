@@ -32,7 +32,7 @@ document.querySelectorAll("form[data-form]").forEach((form) => {
         const res = await fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error();
         form.reset();
-        if (status) { status.textContent = "Bedankt! Stefan neemt zo snel mogelijk contact met je op."; status.classList.add("show"); }
+        if (status) { status.textContent = "Bedankt! We nemen zo snel mogelijk contact met je op."; status.classList.add("show"); }
         return;
       } catch { /* val terug op WhatsApp */ }
     }
@@ -42,3 +42,21 @@ document.querySelectorAll("form[data-form]").forEach((form) => {
     if (status) { status.textContent = "WhatsApp is geopend met je bericht. Voeg gerust foto's toe en druk op verzenden."; status.classList.add("show"); }
   });
 });
+
+// Hero-video: kleine versie op mobiel, niet afspelen bij "minder beweging", pauzeknop.
+const hv = document.querySelector(".hero-bg");
+if (hv) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const btn = document.querySelector(".video-toggle");
+  if (!reduce) {
+    const add = (src, type) => { const s = document.createElement("source"); s.src = src; s.type = type; hv.appendChild(s); };
+    if (innerWidth <= 820) add(hv.dataset.srcSmall, "video/mp4");
+    else { add(hv.dataset.srcWebm, "video/webm"); add(hv.dataset.src, "video/mp4"); }
+    hv.load();
+    hv.play().catch(() => {});
+  } else if (btn) btn.hidden = true;
+  if (btn) btn.addEventListener("click", () => {
+    if (hv.paused) { hv.play(); btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Video pauzeren"); }
+    else { hv.pause(); btn.textContent = "►"; btn.setAttribute("aria-label", "Video afspelen"); }
+  });
+}
