@@ -70,3 +70,22 @@ if (document.querySelector(".hero-video, .hero-photo")) {
   document.querySelector(".menu-toggle")?.addEventListener("click", () => setTimeout(onScroll));
   onScroll();
 }
+
+// Gevelanimatie: alleen afspelen als hij in beeld is (en niet bij "minder beweging").
+document.querySelectorAll(".anim-video").forEach((v) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!v.dataset.loaded) {
+        // Desktop: vierkante versie; mobiel: staande versie (4:5)
+        const base = innerWidth <= 820 ? v.dataset.tall : v.dataset.wide;
+        for (const [ext, type] of [["webm", "video/webm"], ["mp4", "video/mp4"]]) {
+          const src = document.createElement("source"); src.src = `${base}.${ext}`; src.type = type; v.appendChild(src);
+        }
+        v.dataset.loaded = "1"; v.load();
+      }
+      v.play().catch(() => {});
+    }
+    else v.pause();
+  }, { threshold: 0.35 }).observe(v);
+});

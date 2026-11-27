@@ -1,0 +1,11 @@
+import { Composition } from "remotion";
+import { Gevel } from "./Gevel";
+
+export const Root = () => (
+  <>
+    {/* Staand formaat voor het gevelblok op de homepage (4:5) */}
+    <Composition id="Gevel" component={Gevel} durationInFrames={300} fps={30} width={1080} height={1350} />
+    {/* Vierkant formaat: past in het gevelblok op desktop */}
+    <Composition id="GevelVierkant" component={Gevel} durationInFrames={300} fps={30} width={1080} height={1080} />
+  </>
+);
