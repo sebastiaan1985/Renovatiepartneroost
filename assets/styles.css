@@ -507,3 +507,5 @@ details.faq .answer { padding-bottom: 24px; }
 .stamp small { letter-spacing: .14em; font-size: .6rem; }
 @media (max-width: 1100px) { .hero-stamp { width: 136px; height: 136px; font-size: 1.2rem; top: 30%; } }
 @media (max-width: 820px) { .hero-stamp { display: none; } }
+/* Eyebrow zonder gekleurde blokjes */
+.eyebrow::before, .hero .eyebrow::before, .page-hero .eyebrow::before, .sec-ink .eyebrow::before, .cta-band .eyebrow::before, .feature-body .eyebrow::before { display: none; }
