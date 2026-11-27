@@ -22,7 +22,7 @@ document.querySelectorAll("ol.steps").forEach((ol) => {
   ol.classList.add("steps-anim");
   [...ol.children].forEach((li, i) => {
     li.style.setProperty("--i", i);
-    li.insertAdjacentHTML("afterbegin", `<figure class="step-photo" aria-hidden="true"><img src="assets/img/stap-${Math.min(i + 1, 4)}.jpg" width="640" height="480" alt="" loading="lazy"></figure><span class="step-ico" aria-hidden="true">${STEP_ICONS[i] || STEP_ICONS[3]}</span><span class="step-dot" aria-hidden="true"></span>`);
+    li.insertAdjacentHTML("afterbegin", `<figure class="step-photo" aria-hidden="true"><img src="assets/img/stap-${Math.min(i + 1, 4)}.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></figure><span class="step-ico" aria-hidden="true">${STEP_ICONS[i] || STEP_ICONS[3]}</span><span class="step-dot" aria-hidden="true"></span>`);
   });
 });
 
