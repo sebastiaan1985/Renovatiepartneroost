@@ -641,3 +641,30 @@ details.faq .answer { padding-bottom: 24px; }
 .social-btn svg { width: 22px; height: 22px; }
 a.social-btn:hover { background: var(--leaf); color: var(--ink); transform: translateY(-2px); }
 .social-btn.is-soon { opacity: .7; cursor: default; }
+
+/* ---------- Reviews (voorbeeld) ---------- */
+.reviews-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
+.reviews-head h2 { margin: 0; max-width: 16ch; }
+.rating-badge { position: relative; display: flex; align-items: center; gap: 16px; background: var(--paper); color: var(--ink); padding: 18px 24px; border-radius: 10px; }
+.rating-badge .g-logo { width: 44px; height: 44px; }
+.rating-badge strong { font-family: var(--display); font-size: 2.6rem; line-height: 1; margin-right: 8px; }
+.rating-badge small { display: block; color: var(--muted); font-size: .85rem; }
+.stars { color: #fbbc04; letter-spacing: 2px; font-size: 1.1rem; }
+.review-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.review-card { position: relative; background: var(--paper); color: var(--text); border-radius: 10px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 18px 40px -24px rgba(0,0,0,.6); }
+.review-card header { display: flex; align-items: center; gap: 12px; }
+.review-card header div { flex: 1; min-width: 0; }
+.review-card strong { display: block; color: var(--ink); }
+.review-card small { color: var(--muted); font-size: .82rem; }
+.review-card .g-logo { width: 24px; height: 24px; flex-shrink: 0; }
+.review-card p { margin: 0; color: var(--text) !important; font-size: .98rem; line-height: 1.55; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--terra); color: #fff; font-weight: 700; flex-shrink: 0; }
+.review-card:nth-child(2) .avatar { background: var(--brass); }
+.review-card:nth-child(3) .avatar { background: var(--ink-3); }
+.review-job { margin-top: auto; align-self: flex-start; font-size: .78rem; font-weight: 700; color: var(--terra-dk); background: #e6efe8; padding: 4px 10px; border-radius: 999px; }
+.demo-tag { position: absolute; top: -10px; right: 14px; background: #fbbc04; color: #2a2100; font-size: .7rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; padding: 4px 9px; border-radius: 4px; }
+.demo-note { margin: 28px 0 0; font-size: .9rem; color: #c6cfbf !important; border-left: 3px solid #fbbc04; padding-left: 12px; }
+@media (max-width: 1100px) { .review-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .review-grid { grid-template-columns: 1fr; } }
