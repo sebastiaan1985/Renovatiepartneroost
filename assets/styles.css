@@ -593,3 +593,24 @@ details.faq .answer { padding-bottom: 24px; }
   85% { opacity: 1; }
   100% { opacity: 0; left: calc(100% - 4px); }
 }
+
+/* Stappen met foto boven elk cijfer */
+.steps-anim { --ph: clamp(170px, 15vw, 220px); }
+.steps-anim li { padding-top: calc(var(--ph) + 92px); }
+.steps-anim li::before { top: calc(var(--ph) + 18px); }
+.steps-anim li::after { top: calc(var(--ph) + 44px); }
+.steps-anim .step-ico { top: calc(var(--ph) + 25px); }
+.steps-anim .step-dot { top: calc(var(--ph) + 39px); }
+.steps-anim .step-photo { position: absolute; top: 0; left: 0; right: 0; height: var(--ph); margin: 0; overflow: hidden; border-radius: 4px; background: var(--ink); }
+.steps-anim .step-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.steps-anim li:hover .step-photo img { transform: scale(1.05); }
+.steps-anim .step-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,52,38,0) 55%, rgba(18,52,38,.35)); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .steps-anim .step-photo { clip-path: inset(0 100% 0 0); }
+  .js .steps-anim .step-photo img { transform: scale(1.18); }
+  .steps-anim.in .step-photo { animation: photoWipe .75s cubic-bezier(.7,0,.2,1) calc(var(--d) - .1s) forwards; }
+  .steps-anim.in .step-photo img { animation: photoSettle 1.4s cubic-bezier(.2,.7,.2,1) calc(var(--d) - .1s) forwards; }
+}
+@keyframes photoWipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes photoSettle { to { transform: scale(1); } }
+@media (max-width: 1000px) { .steps-anim { --ph: 220px; } }
