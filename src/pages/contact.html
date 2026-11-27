@@ -1,0 +1,67 @@
+<!--
+title: Contact: bel, WhatsApp of plan een adviesbezoek
+description: Neem contact op met Renovatiepartner Oost in Almelo. Bel, stuur een foto via WhatsApp of vraag een adviesbezoek aan voor je klus in Twente.
+-->
+<section class="page-hero bricks-bg grain">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Contact</p>
+    <h1>Vertel wat <em>er speelt</em></h1>
+    <p class="lead">Het snelst gaat het via WhatsApp: stuur een paar foto's of een kort filmpje. Liever persoonlijk? Bel gerust.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="rv">
+      <div class="contact-box" style="border:2px solid var(--ink);border-top:6px solid var(--terra)">
+        <p class="eyebrow">Direct contact</p>
+        <a class="big" href="tel:{{phoneE164}}">{{phoneDisplay}}</a>
+        <a class="btn btn-wa" href="https://wa.me/{{whatsapp}}?text=Hoi%20Stefan%2C%20ik%20heb%20een%20vraag%20over%20een%20klus%3A">WhatsApp: stuur foto's</a>
+        <a class="btn btn-ink" href="mailto:{{email}}">{{email}}</a>
+        <small>Contactpersoon: {{contactPerson}} · Werkgebied: {{region}}</small>
+      </div>
+      <h2 style="margin-top:48px">Goed om te weten</h2>
+      <ul class="checklist">
+        <li>Foto's van dichtbij én van een afstand helpen ons het snelst</li>
+        <li>Voor een adviesbezoek rekenen we een vast bedrag. Wordt het een opdracht, dan verrekenen we dat</li>
+        <li>Spoed? Zet het in je bericht, dan kijken we wat er kan</li>
+      </ul>
+    </div>
+    <form class="form card rv" data-form="contact">
+      <h3>Aanvraag</h3>
+      <div class="radio-row" role="radiogroup" aria-label="Ik ben">
+        <label><input type="radio" name="Klanttype" value="Particulier" checked> Particulier</label>
+        <label><input type="radio" name="Klanttype" value="Verhuurder / beheerder / bedrijf"> Verhuurder / beheerder / bedrijf</label>
+      </div>
+      <div class="row">
+        <label>Naam<input name="Naam" required autocomplete="name"></label>
+        <label>Telefoon<input name="Telefoon" type="tel" required autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label>E-mail<input name="E-mail" type="email" autocomplete="email"></label>
+        <label>Plaats<input name="Plaats" autocomplete="address-level2"></label>
+      </div>
+      <label>Waar gaat het om?
+        <select name="Onderwerp">
+          <option>Gevelrenovatie / voegwerk</option>
+          <option>Isolatie / verduurzaming</option>
+          <option>Klus of reparatie</option>
+          <option>Overkapping / houtwerk</option>
+          <option>Renovatie / verbouwing</option>
+          <option>Advies / adviesbezoek</option>
+          <option>Iets anders</option>
+        </select>
+      </label>
+      <label>Omschrijving<textarea name="Omschrijving" required placeholder="Wat speelt er en wanneer zou je het willen laten doen?"></textarea></label>
+      <p class="note">Zonder gekoppeld formulier opent dit WhatsApp met je bericht, zodat je er ook meteen foto's bij kunt doen. We gebruiken je gegevens alleen om contact met je op te nemen.</p>
+      <button class="btn btn-terra" type="submit">Versturen</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+<script>
+  // Zakelijke ingang vooraf selecteren via ?type=zakelijk
+  if (new URLSearchParams(location.search).get("type") === "zakelijk") {
+    document.addEventListener("DOMContentLoaded", () => { const r = document.querySelectorAll('[name="Klanttype"]')[1]; if (r) r.checked = true; });
+  }
+</script>

@@ -1,0 +1,21 @@
+{
+  "name": "Renovatiepartner Oost",
+  "shortName": "RPO",
+  "tagline": "Vertrouwd dichtbij. Gewoon goed geregeld.",
+  "subline": "Van kleine reparatie tot complete renovatie. Eén vertrouwd aanspreekpunt.",
+  "url": "https://renovatiepartneroost.nl",
+  "contactPerson": "Stefan Piccoli",
+  "phoneDisplay": "06 00 00 00 00",
+  "phoneE164": "+31600000000",
+  "whatsapp": "31600000000",
+  "email": "info@renovatiepartneroost.nl",
+  "city": "Almelo",
+  "region": "Twente, Overijssel",
+  "kvk": "",
+  "facebook": "",
+  "instagram": "",
+  "googleReviews": "",
+  "bookingUrl": "",
+  "formEndpoint": "",
+  "areas": ["Almelo", "Wierden", "Vriezenveen", "Borne", "Hengelo", "Enschede", "Rijssen", "Nijverdal", "Tubbergen", "Oldenzaal", "Hellendoorn", "Twenterand"]
+}
