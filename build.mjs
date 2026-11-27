@@ -198,8 +198,10 @@ for (const { file, meta, body } of pages) {
 <meta property="og:locale" content="nl_NL">
 <meta property="og:image" content="${cfg.url}/assets/og-image.jpg">
 <meta name="theme-color" content="#15271e">
-<link rel="icon" href="assets/favicon-48.png" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
@@ -222,6 +224,7 @@ ${footer()}
 
 writeFileSync(join(OUT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+cpSync("assets/favicon.ico", join(OUT, "favicon.ico"));
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
 // llms.txt: korte, feitelijke samenvatting voor AI-zoekmachines (GEO)
 writeFileSync(join(OUT, "llms.txt"), `# ${cfg.name}
