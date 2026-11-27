@@ -209,7 +209,8 @@ for (const { file, meta, body } of pages) {
 <body class="page-${file.replace(".html", "")}">
 ${header(file)}
 <main id="main">
-${fill(body)}
+${fill(meta.hero ? body.replace('<section class="page-hero bricks-bg grain">',
+  `<section class="page-hero hero-photo"><img class="hero-bg" src="assets/img/hero-${meta.hero}.jpg" width="1280" height="720" alt="" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>`) : body)}
 </main>
 ${footer()}
 <script>window.SITE=${JSON.stringify({ whatsapp: cfg.whatsapp, formEndpoint: cfg.formEndpoint, email: cfg.email })};</script>

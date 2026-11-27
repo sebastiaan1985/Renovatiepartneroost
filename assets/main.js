@@ -44,7 +44,7 @@ document.querySelectorAll("form[data-form]").forEach((form) => {
 });
 
 // Hero-video: kleine versie op mobiel, niet afspelen bij "minder beweging", pauzeknop.
-const hv = document.querySelector(".hero-bg");
+const hv = document.querySelector("video.hero-bg");
 if (hv) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const btn = document.querySelector(".video-toggle");
@@ -62,7 +62,7 @@ if (hv) {
 }
 
 // Transparante header boven de videohero; wordt dicht zodra je scrolt.
-if (document.querySelector(".hero-video")) {
+if (document.querySelector(".hero-video, .hero-photo")) {
   document.body.classList.add("has-video-hero");
   const hdr = document.querySelector(".site-header");
   const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 40 || !document.getElementById("mobile-nav").hidden);
