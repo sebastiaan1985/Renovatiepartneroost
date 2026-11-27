@@ -11,6 +11,21 @@ if (toggle && mnav) {
   });
 }
 
+// Stappen-animatie: icoontjes + bolletje dat over de lijn reist (voor de scroll-reveal ingevoegd)
+const STEP_ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.3" fill="currentColor"/><circle cx="12.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="16" cy="10.5" r="1.3" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 7h4" stroke="currentColor" stroke-width="2.2"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+];
+document.querySelectorAll("ol.steps").forEach((ol) => {
+  ol.classList.add("steps-anim");
+  [...ol.children].forEach((li, i) => {
+    li.style.setProperty("--i", i);
+    li.insertAdjacentHTML("afterbegin", `<span class="step-ico" aria-hidden="true">${STEP_ICONS[i] || STEP_ICONS[3]}</span><span class="step-dot" aria-hidden="true"></span>`);
+  });
+});
+
 // Scroll-reveal
 const io = "IntersectionObserver" in window
   ? new IntersectionObserver((entries) => entries.forEach((e) => {
