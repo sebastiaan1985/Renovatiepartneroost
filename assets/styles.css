@@ -2,13 +2,13 @@
    Diep bosgroen, warm groen, kalkzand en messing. Metselverband als terugkerend motief.
    Andere kleurrichting? Pas alleen de variabelen hieronder aan. */
 :root {
-  --ink: #15271e;        /* diep bosgroen (bijna zwart) */
+  --ink: #123426;        /* diep bosgroen (bijna zwart) */
   --ink-2: #1e3529;
   --ink-3: #2f4a3b;
   --terra: #2f7a4f;      /* merkgroen (knoppen, accenten op licht) */
   --terra-dk: #22603d;
   --leaf: #9fd0a8;       /* licht groen (accenten op donker) */
-  --brass: #c9a364;      /* messing: kleine warme accenten */
+  --brass: #c48c5a;      /* koper uit het logo */      /* messing: kleine warme accenten */
   --sand: #efe9dc;       /* kalkzand */
   --sand-2: #e2d9c6;
   --paper: #f8f5ee;
@@ -78,7 +78,7 @@ p { margin: 0 0 1em; }
 .header-inner { display: flex; align-items: center; gap: 24px; min-height: 76px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--sand); flex-shrink: 0; }
 .logo:hover { color: #fff; }
-.logo-mark { width: 52px; height: 52px; }
+.logo-mark { width: 52px; height: 52px; background: #fff; border-radius: 6px; padding: 3px; box-shadow: 0 0 0 2px rgba(255,255,255,.08); }
 .logo-text { display: flex; flex-direction: column; font-family: var(--display); text-transform: uppercase; line-height: .9; }
 .logo-text b { font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; }
 .logo-text i { font-style: normal; font-weight: 900; font-size: 1.35rem; color: var(--terra); letter-spacing: .3em; }
@@ -357,6 +357,7 @@ details.faq .answer { padding-bottom: 24px; }
 .site-footer { background: var(--ink); color: #c6cfbf; padding-bottom: 90px; }
 .site-footer .brick-band { margin-bottom: 64px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; }
+.footer-logo { width: 220px; height: auto; background: #fff; border-radius: 6px; padding: 14px 18px; margin-bottom: 18px; }
 .footer-brand { font-family: var(--display); font-weight: 900; font-size: 2rem; text-transform: uppercase; color: var(--sand); line-height: 1; }
 .footer-brand span { color: var(--terra); }
 .site-footer h2 { font-size: 1.1rem; color: var(--sand); letter-spacing: .08em; }

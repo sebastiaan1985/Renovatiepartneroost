@@ -55,6 +55,8 @@ const localBusiness = {
   slogan: cfg.tagline,
   description: "Klussen, onderhoud, gevelrenovatie, isolatie en renovatie voor particulieren, verhuurders en vastgoedbeheerders in Twente en Overijssel. Eén vertrouwd aanspreekpunt dat zelf uitvoert of het regelt via een netwerk van vakmensen.",
   url: cfg.url,
+  logo: cfg.url + "/assets/logo.jpg",
+  image: cfg.url + "/assets/og-image.jpg",
   telephone: cfg.phoneE164,
   email: cfg.email,
   founder: { "@type": "Person", name: cfg.contactPerson },
@@ -76,11 +78,7 @@ function header(current) {
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="${cfg.name} – home">
-      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="6" fill="var(--terra)"/>
-        <path d="M10 26 32 9l22 17" fill="none" stroke="var(--sand)" stroke-width="5" stroke-linecap="square"/>
-        <text x="32" y="53" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="900" font-size="26" letter-spacing="1" fill="var(--sand)">RPO</text>
-      </svg>
+      <img class="logo-mark" src="assets/logo-icon.png" width="52" height="52" alt="">
       <span class="logo-text"><b>Renovatiepartner</b><i>Oost</i></span>
     </a>
     <nav class="main-nav" aria-label="Hoofdmenu">
@@ -110,7 +108,7 @@ function footer() {
   <div class="brick-band" aria-hidden="true"></div>
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">Renovatiepartner <span>Oost</span></p>
+      <img class="footer-logo" src="assets/logo.jpg" width="900" height="651" alt="Renovatiepartner Oost" loading="lazy">
       <p>${cfg.tagline}<br>${cfg.subline}</p>
       <p class="stamp-inline">Afspraak is afspraak.</p>
     </div>
@@ -193,8 +191,10 @@ for (const { file, meta, body } of pages) {
 <meta property="og:description" content="${fill(meta.description || "")}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="${cfg.url}/assets/og-image.jpg">
 <meta name="theme-color" content="#15271e">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
