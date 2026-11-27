@@ -95,6 +95,7 @@ function header(current) {
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobiel menu" hidden>
     <ul>${nav.flatMap(([l, h, sub]) => [[l, h], ...(sub || []).map(([sl, sh]) => ["— " + sl, sh])]).map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join("")}
       <li><a href="verhuurders-beheerders.html">Verhuurders &amp; beheerders</a></li>
+      <li><a href="werkgebied.html">Werkgebied</a></li>
       <li><a href="partner-worden.html">Vakpartner worden</a></li>
       <li><a href="contact.html">Contact</a></li></ul>
   </nav>
@@ -122,7 +123,9 @@ function footer() {
       <ul><li><a href="verhuurders-beheerders.html">Verhuurders &amp; beheerders</a></li>
       <li><a href="werkwijze.html">Werkwijze &amp; kwaliteitsbelofte</a></li>
       <li><a href="kennisbank.html">Kennisbank</a></li>
-      <li><a href="partner-worden.html">Vakpartner worden</a></li></ul>
+      <li><a href="werkgebied.html">Werkgebied</a></li>
+      <li><a href="partner-worden.html">Vakpartner worden</a></li>
+      <li><a href="contact.html">Contact</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>
@@ -149,17 +152,28 @@ function footer() {
 </a>`;
 }
 
-const pages = readdirSync("src/pages").filter((f) => f.endsWith(".html"));
+// Gewone pagina's + lokale landingspagina's per plaats (src/templates/plaats.html)
+const pages = readdirSync("src/pages").filter((f) => f.endsWith(".html"))
+  .map((file) => ({ file, ...parse(file) }));
+const slug = (p) => p.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const tpl = readFileSync("src/templates/plaats.html", "utf8");
+const tm = tpl.match(/^<!--([\s\S]*?)-->\s*/);
+for (const plaats of cfg.localPages) {
+  const sub = (x) => x.replaceAll("[plaats]", plaats).replaceAll("[andere]",
+    cfg.localPages.filter((o) => o !== plaats).map((o) => `<li><a href="gevelrenovatie-${slug(o)}.html">${o}</a></li>`).join(""));
+  const meta = {};
+  for (const line of sub(tm[1]).split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+  pages.push({ file: `gevelrenovatie-${slug(plaats)}.html`, meta, body: sub(tpl.slice(tm[0].length)) });
+}
 const sitemap = [];
-for (const file of pages) {
-  const { meta, body } = parse(file);
+for (const { file, meta, body } of pages) {
   const title = meta.title ? `${meta.title} | ${cfg.name}` : `${cfg.name} – ${cfg.tagline}`;
   const canonical = `${cfg.url}/${file === "index.html" ? "" : file}`;
   sitemap.push(canonical);
   const ld = [localBusiness];
   if (meta.service) ld.push({
     "@context": "https://schema.org", "@type": "Service", name: meta.service, serviceType: meta.service,
-    provider: { "@id": cfg.url + "/#bedrijf" }, areaServed: cfg.region, description: meta.description,
+    provider: { "@id": cfg.url + "/#bedrijf" }, areaServed: meta.area || cfg.region, description: meta.description,
   });
   // FAQ's: elk <details class="faq"> met <summary> + antwoord wordt FAQPage-data
   const faqs = [...body.matchAll(/<details class="faq"[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
@@ -179,7 +193,7 @@ for (const file of pages) {
 <meta property="og:description" content="${fill(meta.description || "")}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
-<meta name="theme-color" content="#23211f">
+<meta name="theme-color" content="#15271e">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,6 +239,9 @@ writeFileSync(join(OUT, "llms.txt"), `# ${cfg.name}
 - Geen prijslijst: eerst persoonlijk kijken, daarna een helder prijsvoorstel.
 - Eén aanspreekpunt, ook als een vakpartner het werk uitvoert.
 - Afspraak is afspraak. Eerlijk advies over wat wel en niet zinvol is.
+
+## Gevelrenovatie per plaats
+${cfg.localPages.map((p) => `- [Gevelrenovatie ${p}](${cfg.url}/gevelrenovatie-${p.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.html)`).join("\n")}
 
 ## Kennisbank
 - [Veelgestelde vragen over gevel, isolatie en renovatie](${cfg.url}/kennisbank.html)

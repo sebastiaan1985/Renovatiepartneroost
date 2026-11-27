@@ -17,5 +17,28 @@
   "googleReviews": "",
   "bookingUrl": "",
   "formEndpoint": "",
-  "areas": ["Almelo", "Wierden", "Vriezenveen", "Borne", "Hengelo", "Enschede", "Rijssen", "Nijverdal", "Tubbergen", "Oldenzaal", "Hellendoorn", "Twenterand"]
+  "areas": [
+    "Almelo",
+    "Wierden",
+    "Vriezenveen",
+    "Borne",
+    "Hengelo",
+    "Enschede",
+    "Rijssen",
+    "Nijverdal",
+    "Tubbergen",
+    "Oldenzaal",
+    "Hellendoorn",
+    "Twenterand"
+  ],
+  "localPages": [
+    "Almelo",
+    "Hengelo",
+    "Enschede",
+    "Wierden",
+    "Borne",
+    "Rijssen",
+    "Vriezenveen",
+    "Nijverdal"
+  ]
 }
