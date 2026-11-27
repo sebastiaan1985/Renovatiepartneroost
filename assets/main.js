@@ -60,3 +60,13 @@ if (hv) {
     else { hv.pause(); btn.textContent = "►"; btn.setAttribute("aria-label", "Video afspelen"); }
   });
 }
+
+// Transparante header boven de videohero; wordt dicht zodra je scrolt.
+if (document.querySelector(".hero-video")) {
+  document.body.classList.add("has-video-hero");
+  const hdr = document.querySelector(".site-header");
+  const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 40 || !document.getElementById("mobile-nav").hidden);
+  addEventListener("scroll", onScroll, { passive: true });
+  document.querySelector(".menu-toggle")?.addEventListener("click", () => setTimeout(onScroll));
+  onScroll();
+}
