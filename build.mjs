@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync } f
 import { join } from "node:path";
 
 const cfg = JSON.parse(readFileSync("site.config.json", "utf8"));
+import { createHash } from "node:crypto";
+const ASSET_V = createHash("sha1").update(readFileSync("assets/styles.css")).update(readFileSync("assets/main.js")).digest("hex").slice(0, 8);
 const OUT = "public";
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -112,7 +114,7 @@ function footer() {
   <div class="brick-band" aria-hidden="true"></div>
   <div class="wrap footer-grid">
     <div>
-      <img class="footer-logo" src="assets/logo.jpg" width="900" height="651" alt="Renovatiepartner Oost" loading="lazy">
+      <a class="footer-logo" href="index.html" aria-label="${cfg.name} – home"><img src="assets/logo-icon.png" width="64" height="64" alt="" loading="lazy"><span class="footer-brand">Renovatiepartner <span>Oost</span></span></a>
       <p>${cfg.tagline}<br>${cfg.subline}</p>
       <p class="stamp-inline">Afspraak is afspraak.</p>
     </div>
@@ -201,7 +203,7 @@ for (const { file, meta, body } of pages) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=${ASSET_V}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body class="page-${file.replace(".html", "")}">
@@ -211,7 +213,7 @@ ${fill(body)}
 </main>
 ${footer()}
 <script>window.SITE=${JSON.stringify({ whatsapp: cfg.whatsapp, formEndpoint: cfg.formEndpoint, email: cfg.email })};</script>
-<script src="assets/main.js" defer></script>
+<script src="assets/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
   writeFileSync(join(OUT, file), html);

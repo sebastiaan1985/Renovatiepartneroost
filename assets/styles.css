@@ -31,7 +31,7 @@ body {
   color: var(--text); background: var(--paper);
   font-optical-sizing: auto;
 }
-img, svg { max-width: 100%; display: block; }
+img, svg { max-width: 100%; height: auto; display: block; }
 a { color: var(--terra-dk); text-underline-offset: 3px; }
 a:hover { color: var(--terra); }
 :focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
@@ -78,7 +78,7 @@ p { margin: 0 0 1em; }
 .header-inner { display: flex; align-items: center; gap: 24px; min-height: 76px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--sand); flex-shrink: 0; }
 .logo:hover { color: #fff; }
-.logo-mark { width: 52px; height: 52px; background: #fff; border-radius: 6px; padding: 3px; box-shadow: 0 0 0 2px rgba(255,255,255,.08); }
+.logo-mark { width: 52px; height: 52px; object-fit: contain; background: #fff; border-radius: 6px; padding: 3px; box-shadow: 0 0 0 2px rgba(255,255,255,.08); }
 .logo-text { display: flex; flex-direction: column; font-family: var(--display); text-transform: uppercase; line-height: .9; }
 .logo-text b { font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; }
 .logo-text i { font-style: normal; font-weight: 900; font-size: 1.35rem; color: var(--terra); letter-spacing: .3em; }
@@ -357,7 +357,10 @@ details.faq .answer { padding-bottom: 24px; }
 .site-footer { background: var(--ink); color: #c6cfbf; padding-bottom: 90px; }
 .site-footer .brick-band { margin-bottom: 64px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; }
-.footer-logo { width: 220px; height: auto; background: #fff; border-radius: 6px; padding: 14px 18px; margin-bottom: 18px; }
+.footer-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; margin-bottom: 18px; }
+.footer-logo img { width: 64px; height: 64px; background: #fff; border-radius: 8px; padding: 4px; flex-shrink: 0; }
+.footer-logo .footer-brand { margin: 0; font-size: 1.7rem; line-height: .95; }
+.footer-logo:hover .footer-brand { color: #fff; }
 .footer-brand { font-family: var(--display); font-weight: 900; font-size: 2rem; text-transform: uppercase; color: var(--sand); line-height: 1; }
 .footer-brand span { color: var(--terra); }
 .site-footer h2 { font-size: 1.1rem; color: var(--sand); letter-spacing: .08em; }
