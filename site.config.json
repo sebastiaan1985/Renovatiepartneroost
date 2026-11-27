@@ -11,7 +11,7 @@
   "email": "info@renovatiepartneroost.nl",
   "city": "Almelo",
   "region": "Twente, Overijssel",
-  "kvk": "",
+  "kvk": "87792648",
   "facebook": "",
   "instagram": "",
   "googleReviews": "",
@@ -40,5 +40,9 @@
     "Rijssen",
     "Vriezenveen",
     "Nijverdal"
-  ]
+  ],
+  "vestigingsnummer": "000053687825",
+  "legalForm": "Eenmanszaak",
+  "street": "Slangenburg 13",
+  "postalCode": "7608 RS"
 }

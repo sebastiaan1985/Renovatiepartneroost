@@ -59,8 +59,10 @@ const localBusiness = {
   image: cfg.url + "/assets/og-image.jpg",
   telephone: cfg.phoneE164,
   email: cfg.email,
+  vatID: undefined,
+  identifier: cfg.kvk ? { "@type": "PropertyValue", propertyID: "KVK", value: cfg.kvk } : undefined,
   founder: { "@type": "Person", name: cfg.contactPerson },
-  address: { "@type": "PostalAddress", addressLocality: cfg.city, addressRegion: "Overijssel", addressCountry: "NL" },
+  address: { "@type": "PostalAddress", streetAddress: cfg.street, postalCode: cfg.postalCode, addressLocality: cfg.city, addressRegion: "Overijssel", addressCountry: "NL" },
   areaServed: cfg.areas.map((a) => ({ "@type": "City", name: a })),
   knowsAbout: ["Gevelrenovatie", "Gevelreparatie", "Voegwerk", "Lijmwerk metselwerk", "Impregneren", "Isolatie", "Verduurzaming", "Overkappingen", "Timmerwerk", "Renovatie", "Levensloopbestendig wonen"],
   sameAs: [cfg.facebook, cfg.instagram, cfg.googleReviews].filter(Boolean),
@@ -131,13 +133,14 @@ function footer() {
         <li><a href="tel:${cfg.phoneE164}">${cfg.phoneDisplay}</a></li>
         <li><a href="https://wa.me/${cfg.whatsapp}">WhatsApp</a></li>
         <li><a href="mailto:${cfg.email}">${cfg.email}</a></li>
+        <li>${cfg.street}<br>${cfg.postalCode} ${cfg.city}</li>
         <li>Werkgebied: ${cfg.region}</li>
       </ul>
       ${social ? `<p>${social}</p>` : ""}
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© ${new Date().getFullYear()} ${cfg.name}${cfg.kvk ? ` · KVK ${cfg.kvk}` : ""}</span>
+    <span>© ${new Date().getFullYear()} ${cfg.name}${cfg.kvk ? ` · KVK ${cfg.kvk}` : ""}${cfg.vestigingsnummer ? ` · Vestigingsnr. ${cfg.vestigingsnummer}` : ""}</span>
     <span>Gevelrenovatie, isolatie en renovatie in ${cfg.areas.slice(0, 6).join(", ")} en omgeving</span>
   </div>
 </footer>
@@ -223,6 +226,8 @@ writeFileSync(join(OUT, "llms.txt"), `# ${cfg.name}
 > ${localBusiness.description}
 
 - Contactpersoon: ${cfg.contactPerson}
+- Adres: ${cfg.street}, ${cfg.postalCode} ${cfg.city}
+- KVK: ${cfg.kvk}
 - Telefoon / WhatsApp: ${cfg.phoneDisplay}
 - E-mail: ${cfg.email}
 - Werkgebied: ${cfg.areas.join(", ")} (${cfg.region}); verder in overleg
