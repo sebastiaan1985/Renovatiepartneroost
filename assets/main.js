@@ -42,7 +42,7 @@ document.querySelectorAll("form[data-form]").forEach((form) => {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const status = form.querySelector(".form-status");
-    const cfg = window.SITE || {};
+    const cfg = { whatsapp: document.body.dataset.whatsapp, formEndpoint: document.body.dataset.formEndpoint };
     if (cfg.formEndpoint) {
       try {
         const res = await fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
@@ -119,4 +119,9 @@ if (lb && items.length && lb.showModal) {
   lb.querySelector(".lb-next").addEventListener("click", () => show(cur + 1));
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.tagName === "FIGURE") lb.close(); });
   lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+}
+
+// Contact: zakelijke ingang vooraf selecteren via ?type=zakelijk
+if (new URLSearchParams(location.search).get("type") === "zakelijk") {
+  const r = document.querySelectorAll('[name="Klanttype"]')[1]; if (r) r.checked = true;
 }

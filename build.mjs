@@ -221,14 +221,13 @@ for (const { file, meta, body } of pages) {
 <link rel="stylesheet" href="assets/styles.css?v=${ASSET_V}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body class="page-${file.replace(".html", "")}">
+<body class="page-${file.replace(".html", "")}" data-whatsapp="${cfg.whatsapp}" data-form-endpoint="${cfg.formEndpoint}">
 ${header(file)}
 <main id="main">
 ${fill(meta.hero ? body.replace('<section class="page-hero bricks-bg grain">',
   `<section class="page-hero hero-photo"><img class="hero-bg" src="assets/img/hero-${meta.hero}.jpg" width="1280" height="720" alt="" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>`) : body)}
 </main>
 ${footer()}
-<script>window.SITE=${JSON.stringify({ whatsapp: cfg.whatsapp, formEndpoint: cfg.formEndpoint, email: cfg.email })};</script>
 <script src="assets/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;

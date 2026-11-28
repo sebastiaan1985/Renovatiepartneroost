@@ -60,9 +60,3 @@ hero: advies
     </form>
   </div>
 </section>
-<script>
-  // Zakelijke ingang vooraf selecteren via ?type=zakelijk
-  if (new URLSearchParams(location.search).get("type") === "zakelijk") {
-    document.addEventListener("DOMContentLoaded", () => { const r = document.querySelectorAll('[name="Klanttype"]')[1]; if (r) r.checked = true; });
-  }
-</script>
