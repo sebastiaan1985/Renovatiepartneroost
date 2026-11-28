@@ -771,3 +771,28 @@ a.social-btn:hover { background: var(--leaf); color: var(--ink); transform: tran
 .cta-copy { padding-block: 0; }
 @media (max-width: 1000px) { .cta-stefan .wrap { gap: 32px 24px; } .cta-person.cta-photo { max-width: 340px; } }
 @media (max-width: 640px) { .cta-stefan .wrap { padding-block: 56px; } .cta-copy { padding: 0; } .cta-stefan .contact-box { margin: 0; } }
+
+/* Stefan uitgeknipt: staat vanaf de onderrand op het groen, met gloed erachter */
+.cta-stefan { --cta-bg: var(--ink); background: radial-gradient(ellipse 38% 70% at 50% 75%, rgba(159,208,168,.16), rgba(159,208,168,0) 70%), var(--ink); }
+.cta-stefan .wrap { padding-block: 0 !important; align-items: end; }
+.cta-copy, .cta-stefan .contact-box { align-self: center; margin-block: 72px; }
+.cta-person.cta-cutout { align-self: end; margin: 0; display: flex; justify-content: center; position: relative; }
+.cta-person.cta-cutout img { width: 118%; max-width: none; height: auto; display: block; margin: -40px -9% 0; -webkit-mask-image: none; mask-image: none;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.45)); }
+@media (max-width: 1000px) {
+  .cta-copy { margin-block: 56px 0; }
+  .cta-stefan .contact-box { margin-block: 0; align-self: center; }
+  .cta-person.cta-cutout img { width: 100%; margin: 24px 0 0; }
+}
+@media (max-width: 640px) {
+  .cta-person.cta-cutout { max-width: 360px; margin-inline: auto; }
+  .cta-stefan .contact-box { margin: 0 0 56px; }
+}
+/* Hoofd steekt boven het blok uit, hand valt over de contactkaart */
+.cta-stefan { overflow: visible; position: relative; }
+.cta-person.cta-cutout { z-index: 2; pointer-events: none; }
+.cta-stefan .contact-box { z-index: 1; }
+@media (min-width: 1001px) { .cta-person.cta-cutout img { margin-top: -90px; } }
+@media (max-width: 1000px) {
+  .cta-person.cta-cutout img { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+}
