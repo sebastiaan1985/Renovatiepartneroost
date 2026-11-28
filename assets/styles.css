@@ -759,3 +759,15 @@ a.social-btn:hover { background: var(--leaf); color: var(--ink); transform: tran
 .made-by a:hover { color: var(--sand); }
 .made-by img { width: 28px; height: 28px; object-fit: contain; }
 .made-by strong { color: var(--sand); font-weight: 700; }
+
+/* Middenfoto als nette fotokaart (Stefan in werkjas) */
+.cta-stefan .wrap { min-height: 0 !important; padding-block: 72px; align-items: center; }
+.cta-person.cta-photo { align-self: center; height: auto; display: block; position: relative; margin: 0 auto; width: 100%; max-width: 380px; }
+.cta-person.cta-photo img { width: 100% !important; max-width: none; margin: 0 !important; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%;
+  border-radius: 10px; -webkit-mask-image: none; mask-image: none; box-shadow: 0 30px 60px -25px rgba(0,0,0,.7), 0 0 0 6px rgba(239,233,220,.06); }
+.cta-photo figcaption { position: absolute; left: 16px; bottom: 16px; background: rgba(11,36,25,.85); color: var(--sand); font-weight: 700;
+  padding: 8px 14px; border-radius: 6px; font-size: .95rem; }
+.cta-photo figcaption span { display: block; font-weight: 500; font-size: .78rem; color: var(--leaf); letter-spacing: .08em; text-transform: uppercase; }
+.cta-copy { padding-block: 0; }
+@media (max-width: 1000px) { .cta-stefan .wrap { gap: 32px 24px; } .cta-person.cta-photo { max-width: 340px; } }
+@media (max-width: 640px) { .cta-stefan .wrap { padding-block: 56px; } .cta-copy { padding: 0; } .cta-stefan .contact-box { margin: 0; } }
