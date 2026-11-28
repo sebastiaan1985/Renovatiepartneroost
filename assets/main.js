@@ -105,3 +105,18 @@ document.querySelectorAll(".anim-video").forEach((v) => {
     else v.pause();
   }, { threshold: 0.35 }).observe(v);
 });
+
+// Fotogalerij met lightbox (projecten)
+const lb = document.querySelector(".lightbox");
+const items = [...document.querySelectorAll(".gal-item")];
+if (lb && items.length && lb.showModal) {
+  const img = lb.querySelector("img"), cap = lb.querySelector("figcaption");
+  let cur = 0;
+  const show = (i) => { cur = (i + items.length) % items.length; img.src = items[cur].href; img.alt = items[cur].querySelector("img").alt; cap.textContent = `${cur + 1} / ${items.length} · ${items[cur].dataset.caption}`; };
+  items.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); show(i); lb.showModal(); }));
+  lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
+  lb.querySelector(".lb-prev").addEventListener("click", () => show(cur - 1));
+  lb.querySelector(".lb-next").addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.tagName === "FIGURE") lb.close(); });
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+}
