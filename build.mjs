@@ -16,6 +16,7 @@ const nav = [
     ["Klussen & onderhoud", "klussen-onderhoud.html"],
     ["Renovatie & verbetering", "renovatie.html"],
     ["Gevelrenovatie", "gevelrenovatie.html"],
+    ["Levensloopbestendig wonen", "levensloopbestendig-wonen.html"],
     ["Isolatie & verduurzaming", "isolatie-verduurzaming.html"],
     ["Advies & projectbegeleiding", "advies-projectbegeleiding.html"],
   ]],
@@ -257,6 +258,7 @@ writeFileSync(join(OUT, "llms.txt"), `# ${cfg.name}
 - [Gevelrenovatie: reparatie, voegen, lijmwerk, impregneren](${cfg.url}/gevelrenovatie.html)
 - [Isolatie & verduurzaming](${cfg.url}/isolatie-verduurzaming.html)
 - [Advies & projectbegeleiding](${cfg.url}/advies-projectbegeleiding.html)
+- [Levensloopbestendig wonen: langer thuis wonen](${cfg.url}/levensloopbestendig-wonen.html)
 
 ## Werkwijze
 - Geen prijslijst: eerst persoonlijk kijken, daarna een helder prijsvoorstel.
