@@ -752,3 +752,10 @@ a.social-btn:hover { background: var(--leaf); color: var(--ink); transform: tran
 .lb-close { top: 18px; right: 18px; } .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); } .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 900px) { .pf-grid { grid-template-columns: 1fr; } .gallery { grid-template-columns: 1fr 1fr; } .gal-item span { opacity: 1; transform: none; } .lightbox figure { padding: 64px 12px; } }
 .gal-item:last-child { grid-column: span 2; aspect-ratio: auto; }
+
+/* Made by Elev8 Solutions */
+.made-by { display: flex; justify-content: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(239,233,220,.08); }
+.made-by a { display: inline-flex; align-items: center; gap: 9px; color: #9fb0a2; font-size: .85rem; text-decoration: none; transition: color .2s; }
+.made-by a:hover { color: var(--sand); }
+.made-by img { width: 28px; height: 28px; object-fit: contain; }
+.made-by strong { color: var(--sand); font-weight: 700; }

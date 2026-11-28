@@ -152,6 +152,14 @@ function footer() {
     <span><a href="privacy.html">Privacyverklaring</a> · <a href="ai-verklaring.html">AI-verklaring</a> · © ${new Date().getFullYear()} ${cfg.name}${cfg.kvk ? ` · KVK ${cfg.kvk}` : ""}${cfg.vestigingsnummer ? ` · Vestigingsnr. ${cfg.vestigingsnummer}` : ""}</span>
     <span>Gevelrenovatie, isolatie en renovatie in ${cfg.areas.slice(0, 6).join(", ")} en omgeving</span>
   </div>
+  <div class="wrap made-by">
+    <a href="https://elev8-solutions.vercel.app" rel="noopener" target="_blank">
+      <span>Made by</span>
+      <img src="assets/img/elev8-mark.png" width="28" height="28" alt="" loading="lazy">
+      <strong>Elev8 Solutions</strong>
+      <span>2026</span>
+    </a>
+  </div>
 </footer>
 <div class="mobile-bar" role="navigation" aria-label="Snel contact">
   <a href="tel:${cfg.phoneE164}">Bellen</a>
