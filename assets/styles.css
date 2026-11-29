@@ -872,3 +872,8 @@ a.social-btn:hover { background: var(--leaf); color: var(--ink); transform: tran
 .tile-photos .card.terra::after { background: linear-gradient(180deg, rgba(47,122,79,.1) 0%, rgba(47,122,79,.5) 40%, rgba(34,96,61,.93) 75%, rgba(34,96,61,.97) 100%); }
 .tile-photos .card.terra::before { background-position: 50% 20%; }
 @media (max-width: 820px) { .tile-photos .card { min-height: 300px; } }
+
+/* Formulieren: honeypot verbergen, foutmelding */
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.form-status.is-error { border-left-color: #b4532f; background: #fbefe8; }
+.form button[disabled] { opacity: .7; cursor: wait; }

@@ -35,27 +35,39 @@ const io = "IntersectionObserver" in window
   : null;
 document.querySelectorAll(".rv").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
 
-// Formulieren: verstuur naar formEndpoint (bijv. Formspree) of val terug op WhatsApp met ingevulde tekst.
+// Formulieren: versturen als e-mail via FormSubmit (formEndpoint), met WhatsApp als reserve.
 document.querySelectorAll("form[data-form]").forEach((form) => {
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
+    if (data.get("_honey")) return; // spam-bot
     const status = form.querySelector(".form-status");
+    const btn = form.querySelector('button[type="submit"]');
     const cfg = { whatsapp: document.body.dataset.whatsapp, formEndpoint: document.body.dataset.formEndpoint };
+    const subject = form.dataset.form === "partner" ? "Aanmelding vakpartner via de website" : "Nieuwe aanvraag via de website";
+    const show = (msg, ok = true) => { if (status) { status.textContent = msg; status.classList.toggle("is-error", !ok); status.classList.add("show"); } };
     if (cfg.formEndpoint) {
+      data.append("_subject", subject);
+      data.append("_template", "table");
+      data.append("_captcha", "false");
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "Bezig met versturen…"; }
       try {
         const res = await fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error();
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === "false" || json.success === false) throw new Error(json.message || "versturen mislukt");
         form.reset();
-        if (status) { status.textContent = "Bedankt! We nemen zo snel mogelijk contact met je op."; status.classList.add("show"); }
+        show("Bedankt! Je bericht is verstuurd. We nemen zo snel mogelijk contact met je op. Foto's sturen? Dat kan via WhatsApp.");
         return;
-      } catch { /* val terug op WhatsApp */ }
+      } catch (e) {
+        show("Het versturen lukte niet. We openen WhatsApp met je bericht, zodat het toch aankomt.", false);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
+      }
     }
-    const lines = [form.dataset.form === "partner" ? "Aanmelding vakpartner" : "Nieuwe aanvraag via de website"];
-    for (const [k, v] of data.entries()) if (v && typeof v === "string") lines.push(`${k}: ${v}`);
+    const lines = [subject];
+    for (const [k, v] of new FormData(form).entries()) if (v && typeof v === "string" && !k.startsWith("_")) lines.push(`${k}: ${v}`);
     window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
-    if (status) { status.textContent = "WhatsApp is geopend met je bericht. Voeg gerust foto's toe en druk op verzenden."; status.classList.add("show"); }
   });
 });
 
