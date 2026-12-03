@@ -41,7 +41,7 @@ export const XFADE = 14;
 export const OUTRO = 135;      // 4,5 s
 export const projectDuration = INTRO + TITLE + PHOTOS.length * PER_PHOTO + OUTRO;
 
-const Brand: React.FC<{ size: number; show: number }> = ({ size, show }) => (
+export const Brand: React.FC<{ size: number; show: number }> = ({ size, show }) => (
   <div style={{ display: "flex", alignItems: "center", gap: size * 0.28 }}>
     <div style={{
       width: size, height: size, background: "#fff", borderRadius: size * 0.16, padding: size * 0.06,
@@ -58,7 +58,7 @@ const Brand: React.FC<{ size: number; show: number }> = ({ size, show }) => (
   </div>
 );
 
-const Grid: React.FC = () => (
+export const Grid: React.FC = () => (
   <AbsoluteFill style={{
     backgroundColor: INK,
     backgroundImage: "linear-gradient(rgba(239,233,220,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(239,233,220,.05) 2px, transparent 2px)",
@@ -66,7 +66,7 @@ const Grid: React.FC = () => (
   }} />
 );
 
-const Intro: React.FC = () => {
+export const Intro: React.FC = () => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const tall = height > width;
@@ -155,7 +155,7 @@ const Photo: React.FC<{ src: string; caption: string; index: number }> = ({ src,
   );
 };
 
-const Watermark: React.FC = () => {
+export const Watermark: React.FC = () => {
   const { width, height } = useVideoConfig();
   const tall = height > width;
   return (
@@ -169,7 +169,7 @@ const Watermark: React.FC = () => {
   );
 };
 
-const Outro: React.FC = () => {
+export const Outro: React.FC = () => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const tall = height > width;

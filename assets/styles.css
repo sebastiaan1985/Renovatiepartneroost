@@ -877,3 +877,9 @@ a.social-btn:hover { background: var(--leaf); color: var(--ink); transform: tran
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .form-status.is-error { border-left-color: #b4532f; background: #fbefe8; }
 .form button[disabled] { opacity: .7; cursor: wait; }
+
+/* Tweede project (video) op donkere achtergrond */
+.project-video .pf-head h2 { color: var(--sand); }
+.project-video .pf-head .lead { color: #d6dccf; }
+.project-video .pf-facts { background: var(--ink-2); border: 1px solid rgba(239,233,220,.12); }
+.project-video .pf-video { box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
